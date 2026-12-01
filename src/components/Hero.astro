@@ -1,6 +1,7 @@
 ---
 import { brand, stats, waLink } from "../data/site";
 import type { GalleryData } from "../data/types";
+import { asset } from "../lib/asset";
 
 export interface Props {
   gallery: GalleryData;
@@ -12,7 +13,7 @@ const big = withPhotos.find((c) => c.slug === "fruit-city")?.photos[1] ?? withPh
 const small = withPhotos.find((c) => c.slug === "joy-land-2-2026")?.photos[3] ?? withPhotos[1]?.photos[0];
 
 const srcset = (s: { sources: { w: number; file: string }[] }) =>
-  s.sources.map((x) => `${x.file} ${x.w}w`).join(", ");
+  s.sources.map((x) => `${asset(x.file)} ${x.w}w`).join(", ");
 ---
 
 <section class="relative overflow-hidden">
@@ -83,7 +84,7 @@ const srcset = (s: { sources: { w: number; file: string }[] }) =>
           big && (
             <figure class="card overflow-hidden">
               <img
-                src={big.src}
+                src={asset(big.src)}
                 srcset={srcset(big)}
                 sizes="(min-width: 1024px) 34rem, 92vw"
                 width={big.width}
@@ -101,7 +102,7 @@ const srcset = (s: { sources: { w: number; file: string }[] }) =>
           small && (
             <figure class="absolute -bottom-10 -left-4 w-[46%] overflow-hidden rounded-2xl border-[6px] border-paper shadow-[0_20px_50px_-24px_rgba(22,33,62,0.6)] sm:-left-8">
               <img
-                src={small.src}
+                src={asset(small.src)}
                 srcset={srcset(small)}
                 sizes="30vw"
                 width={small.width}

@@ -1,5 +1,6 @@
 ---
 import type { GalleryData } from "../data/types";
+import { asset } from "../lib/asset";
 
 export interface Props {
   gallery: GalleryData;
@@ -10,7 +11,7 @@ const active = gallery.categories.filter((c) => c.photoCount > 0);
 const pending = gallery.categories.filter((c) => c.photoCount === 0);
 
 const srcset = (sources: { w: number; file: string }[]) =>
-  sources.map((x) => `${x.file} ${x.w}w`).join(", ");
+  sources.map((x) => `${asset(x.file)} ${x.w}w`).join(", ");
 
 const metaFor = (c: (typeof active)[number]) =>
   [c.audience, c.period ?? c.year, c.place, `${c.photoCount} foto`].filter(Boolean).join(" · ");
@@ -80,11 +81,11 @@ const metaFor = (c: (typeof active)[number]) =>
                 class="shot"
                 type="button"
                 data-cat={c.slug}
-                data-full={p.src}
+                data-full={asset(p.src)}
                 aria-label={`${c.title} ${c.year ?? c.kind} — perbesar foto`}
               >
                 <img
-                  src={p.src}
+                  src={asset(p.src)}
                   srcset={srcset(p.sources)}
                   sizes="(min-width: 1024px) 15rem, (min-width: 640px) 30vw, 44vw"
                   width={p.width}
