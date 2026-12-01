@@ -1,0 +1,44 @@
+---
+import { services } from "../data/site";
+
+const accent = ["text-blue", "text-coral", "text-teal", "text-[#f0a800]"];
+---
+
+<section class="section" id="layanan">
+  <div class="shell">
+    <div class="grid gap-6 md:grid-cols-[0.9fr_1.1fr] md:items-end" data-reveal>
+      <div>
+        <p class="eyebrow">Layanan</p>
+        <h2 class="display-lg mt-4">Empat bentuk acara<br />yang paling sering diminta.</h2>
+      </div>
+      <p class="lede md:pb-2">
+        Bukan daftar panjang. Ini yang benar-benar sudah kami jalankan berulang — masing-masing dengan pola kerja
+        dan kebutuhan lapangan yang berbeda.
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-4 sm:grid-cols-2">
+      {
+        services.map((s, i) => (
+          <article class="card group relative flex flex-col gap-4 p-6 transition-transform duration-300 hover:-translate-y-1 sm:p-7" data-reveal>
+            <div class="flex items-start justify-between gap-4">
+              <h3 class="display-md max-w-[16ch]">{s.title}</h3>
+              <span
+                class:list={["num text-[1.6rem] font-extrabold leading-none", accent[i % accent.length]]}
+                aria-hidden="true"
+              >
+                {s.no}
+              </span>
+            </div>
+            <p class="text-[0.94rem] leading-relaxed text-ink-soft">{s.body}</p>
+            <ul class="mt-auto flex flex-wrap gap-1.5 pt-2" role="list">
+              {s.tags.map((t) => (
+                <li class="chip">{t}</li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

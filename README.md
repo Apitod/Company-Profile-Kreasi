@@ -1,0 +1,158 @@
+# Kreasi — Company Profile (Landing Page)
+
+Situs statis untuk perusahaan manajemen acara **edukasi & permainan**. Satu halaman: hero, layanan, dokumentasi
+per kategori, cara kerja, tanya jawab, dan CTA WhatsApp.
+
+Dibangun dengan **Astro 5 + Tailwind CSS v4**, tanpa backend dan tanpa analitik pihak ketiga.
+
+---
+
+## 1. Menjalankan
+
+```bash
+npm install
+npm run assets   # wajib pertama kali: foto mentah -> WebP responsif + src/data/gallery.json
+npm run og       # opsional: bikin ulang public/img/og.jpg dari foto terbaru
+npm run dev      # http://localhost:4321
+npm run build    # hasil statis di dist/
+npm run preview
+```
+
+Node yang dipakai saat dibangun: v26 (v20+ aman).
+
+---
+
+## 2. Struktur
+
+```
+Asset Company Profile/     # foto mentah per kategori (sumber, tidak dibaca browser)
+scripts/prepare-assets.mjs # pipeline gambar + generator manifest
+src/data/site.ts           # brand, kontak, layanan, cara kerja, FAQ, statistik
+src/data/gallery.json      # HASIL GENERATE - jangan diedit manual
+src/data/types.ts          # tipe manifest galeri
+src/components/            # Header, Hero, Services, Gallery, Approach, Faq, Footer
+src/pages/index.astro      # perakitan halaman + JSON-LD + reveal on scroll
+src/styles/global.css      # token desain (@theme) + komponen
+public/img/<slug>/         # HASIL GENERATE - varian WebP 480/960/1600
+public/favicon.svg
+```
+
+---
+
+## 3. Menambah / mengganti kategori dokumentasi
+
+Foto dikelompokkan **berdasarkan nama folder**. Alurnya:
+
+1. Buat folder baru di `Asset Company Profile/` (nama folder bebas, yang penting deskriptif).
+2. Tambahkan satu entri di array `CATEGORIES` pada `scripts/prepare-assets.mjs`:
+
+```js
+{
+  slug: "nama-url",             // dipakai sebagai nama folder output
+  folder: "Nama Folder Persis", // harus sama karakter-per-karakter
+  title: "Judul di situs",
+  kind: "Karnaval",             // Karnaval | Lomba | Jalan sehat | Event mall | Akademik
+  year: "2024",                 // boleh null
+  period: "Maret 2024",         // boleh null
+  place: "Lokasi",              // boleh null
+  audience: "1.500 siswa",      // boleh null
+  blurb: "Satu-dua kalimat faktual tentang acara.",
+}
+```
+
+3. `npm run assets`.
+
+Skrip akan **gagal keras** kalau ada folder yang belum dipetakan (atau sebaliknya), jadi tidak ada foto yang diam-diam
+hilang dari situs.
+
+### Foto duplikat
+
+Skrip menghitung SHA-256 tiap file dan hanya memakai satu salinan. Kalau satu kategori isinya 100% duplikat dari
+kategori lain, foto kategori itu dikosongkan dan ditandai `needsRealPhotos`, lalu muncul sebagai catatan "arsip" di
+halaman galeri. Saat ini yang kena: **Lomba Cerdas Cermat Tahun 2018** (6/6 file identik dengan Jalan Sehat Bersama
+Artis Gunawan).
+
+Kalau ada dua folder berisi file sama dan Anda tahu mana pemilik aslinya, atur `claimPriority` (kecil = diklaim dulu).
+
+---
+
+## 4. Isi copy — aturan sumber
+
+Semua angka dan klaim diambil dari **nama folder aset**, bukan karangan:
+
+| Klaim di situs | Sumber |
+| --- | --- |
+| 22.000+ peserta karnaval 2016–2018 | 10.000 (Ramadhan 2016) + 5.000 (Merdeka 2017) + 7.000 (Muharram 2018) |
+| 2013–2026 | Try Out 2013 s.d. Joy Land 2 & Fruit City 2026 |
+| 12 kategori / 69 foto | dihitung dari manifest |
+| 10.000 siswa Karnaval Ramadhan | nama folder `karnaval ramadhan tahun2016 jumlah siswa 10 ribu` |
+
+**Belum dikonfirmasi (ganti sebelum publikasi):**
+- `brand.name` = "Kreasi" dan `brand.legal` — masih nama kerja, diambil dari deskripsi bidang usaha.
+- `brand.whatsapp` = `6281324106492` — diambil dari nama file foto (nomor pengirim dokumentasi). **Konfirmasi dulu.**
+- `astro.config.mjs` → `site` masih `https://example.com`, perlu domain asli untuk canonical & OG.
+- `public/img/og.jpg` belum ada (OG image 1200×630).
+- Kutipan/klaim layanan (mis. "sudah kami jalankan berulang") perlu dicek Pak Zul.
+
+---
+
+## 5. Deploy
+
+Situs statis murni, tidak butuh Node di server.
+
+**Hostinger (shared hosting):** upload isi `dist/` ke `public_html/`.
+
+**VPS + nginx:**
+
+```nginx
+server {
+  listen 443 ssl http2;
+  server_name domain-anda.id;
+
+  root /var/www/kreasi/dist;
+  index index.html;
+
+  location / {
+    try_files $uri $uri/ /index.html;
+  }
+
+  location /img/ {
+    expires 1y;
+    add_header Cache-Control "public, immutable";
+  }
+
+  location ~* \.(css|js|svg|woff2)$ {
+    expires 30d;
+    add_header Cache-Control "public";
+  }
+
+  gzip on;
+  gzip_types text/css application/javascript image/svg+xml application/json;
+}
+```
+
+SSL: `certbot --nginx -d domain-anda.id`.
+
+---
+
+## 6. Kualitas sumber foto (perlu tindakan)
+
+Sebagian foto asli berasal dari kiriman WhatsApp dan sudah terkompresi:
+
+- `Acara Joy Land 2` → 720×1082 px
+- `Lomba Mewarnai 1000 Anak` → 640×479 px
+
+Keduanya sudah dipakai semaksimal mungkin (varian 480 + native), tapi di lightbox akan terlihat kurang tajam
+dibanding kategori lain yang aslinya 1600×1200. Kalau ada file asli dari kamera, timpa di folder sumber lalu
+`npm run assets` lagi.
+
+---
+
+## 7. Aksesibilitas & performa
+
+- Semua gambar punya `alt` yang menyebut acara + tahun + lokasi.
+- `width`/`height` selalu diisi → tidak ada layout shift.
+- Filter galeri memakai `aria-pressed`, lightbox `role="dialog"` + Esc/panah + fokus kembali ke tombol asal.
+- `prefers-reduced-motion` mematikan ticker dan animasi reveal.
+- Kontras teks memakai pasangan ink/cream (di atas 12:1) dan ink-soft/cream (±7:1).
+- Gambar hanya WebP, `loading="lazy"` kecuali beberapa foto awal.

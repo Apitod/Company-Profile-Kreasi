@@ -1,0 +1,254 @@
+---
+import type { GalleryData } from "../data/types";
+
+export interface Props {
+  gallery: GalleryData;
+}
+
+const { gallery } = Astro.props;
+const active = gallery.categories.filter((c) => c.photoCount > 0);
+const pending = gallery.categories.filter((c) => c.photoCount === 0);
+
+const srcset = (sources: { w: number; file: string }[]) =>
+  sources.map((x) => `${x.file} ${x.w}w`).join(", ");
+
+const metaFor = (c: (typeof active)[number]) =>
+  [c.audience, c.period ?? c.year, c.place, `${c.photoCount} foto`].filter(Boolean).join(" · ");
+---
+
+<section class="section border-t border-line bg-paper" id="dokumentasi">
+  <div class="shell">
+    <div class="grid gap-6 md:grid-cols-[1fr_0.85fr] md:items-end" data-reveal>
+      <div>
+        <p class="eyebrow">Dokumentasi</p>
+        <h2 class="display-lg mt-4">Arsip acara,<br />dipisah per kategori.</h2>
+      </div>
+      <p class="lede md:pb-2">
+        {gallery.totalPhotos} foto dari {gallery.categoryCount} kategori acara. Pilih satu kategori untuk melihat jenis
+        kegiatan, jumlah peserta, dan fotonya.
+      </p>
+    </div>
+
+    <div class="mt-9" data-reveal>
+      <div class="filter-bar" role="group" aria-label="Filter kategori dokumentasi">
+        <button
+          class="filter-btn"
+          type="button"
+          data-filter="all"
+          data-title="Semua kategori"
+          data-meta={`${gallery.totalPhotos} foto · ${gallery.categoryCount} acara`}
+          data-body="Kumpulan dokumentasi dari seluruh acara yang pernah kami tangani. Klik salah satu foto untuk melihat ukuran penuh."
+          aria-pressed="true"
+        >
+          Semua <span class="opacity-60">· {gallery.totalPhotos}</span>
+        </button>
+        {
+          active.map((c) => (
+            <button
+              class="filter-btn"
+              type="button"
+              data-filter={c.slug}
+              data-title={c.title}
+              data-meta={metaFor(c)}
+              data-body={c.blurb}
+              aria-pressed="false"
+            >
+              {c.title} <span class="opacity-60">· {c.photoCount}</span>
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="mt-5 rounded-2xl border border-line bg-cream/70 p-4 sm:p-5" aria-live="polite">
+        <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <h3 class="display-md" data-info-title>Semua kategori</h3>
+          <p class="text-[0.76rem] font-semibold uppercase tracking-[0.12em] text-ink-soft" data-info-meta>
+            {gallery.totalPhotos} foto · {gallery.categoryCount} acara
+          </p>
+        </div>
+        <p class="mt-2 max-w-[68ch] text-[0.92rem] leading-relaxed text-ink-soft" data-info-body>
+          Kumpulan dokumentasi dari seluruh acara yang pernah kami tangani. Klik salah satu foto untuk melihat ukuran
+          penuh.
+        </p>
+      </div>
+
+      <div class="gallery mt-5" data-grid>
+        {
+          active.flatMap((c, ci) =>
+            c.photos.map((p, pi) => (
+              <button
+                class="shot"
+                type="button"
+                data-cat={c.slug}
+                data-full={p.src}
+                aria-label={`${c.title} ${c.year ?? c.kind} — perbesar foto`}
+              >
+                <img
+                  src={p.src}
+                  srcset={srcset(p.sources)}
+                  sizes="(min-width: 1024px) 15rem, (min-width: 640px) 30vw, 44vw"
+                  width={p.width}
+                  height={p.height}
+                  alt={p.alt}
+                  loading={ci < 2 && pi < 4 ? "eager" : "lazy"}
+                  decoding="async"
+                />
+                <span class="shot__meta">
+                  <span>{c.title}</span>
+                  <span>{c.year ?? c.kind}</span>
+                </span>
+              </button>
+            )),
+          )
+        }
+      </div>
+
+      {
+        pending.length > 0 && (
+          <p class="mt-5 text-[0.85rem] text-ink-soft">
+            <span class="font-bold text-ink">Catatan arsip:</span>{" "}
+            {pending.map((c) => c.title).join(", ")} — file di folder ini masih duplikat dengan acara lain, jadi belum
+            ditampilkan sampai foto aslinya masuk.
+          </p>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Penampil foto" hidden>
+  <div class="flex items-center justify-between gap-4">
+    <p class="text-[0.82rem] font-semibold" id="lb-counter" aria-live="polite"></p>
+    <button
+      type="button"
+      id="lb-close"
+      class="grid h-10 w-10 place-items-center rounded-full border border-white/25 text-cream transition-colors hover:bg-white/10"
+      aria-label="Tutup penampil foto"
+    >
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18" />
+      </svg>
+    </button>
+  </div>
+
+  <figure>
+    <img id="lb-img" alt="" />
+  </figure>
+
+  <div class="flex items-center justify-between gap-3">
+    <button type="button" id="lb-prev" class="btn border-white/25 text-cream hover:bg-white/10" aria-label="Foto sebelumnya">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+        <path d="M19 12H6m5 6-6-6 6-6" />
+      </svg>
+      Sebelumnya
+    </button>
+    <p id="lb-caption" class="hidden max-w-[40ch] text-center text-[0.8rem] leading-snug text-white/70 sm:block"></p>
+    <button type="button" id="lb-next" class="btn border-white/25 text-cream hover:bg-white/10" aria-label="Foto berikutnya">
+      Berikutnya
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+        <path d="M5 12h13m-5-6 6 6-6 6" />
+      </svg>
+    </button>
+  </div>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>("#dokumentasi");
+  const buttons = Array.from(root?.querySelectorAll<HTMLButtonElement>(".filter-btn") ?? []);
+  const shots = Array.from(root?.querySelectorAll<HTMLButtonElement>(".shot") ?? []);
+  const titleEl = root?.querySelector<HTMLElement>("[data-info-title]");
+  const metaEl = root?.querySelector<HTMLElement>("[data-info-meta]");
+  const bodyEl = root?.querySelector<HTMLElement>("[data-info-body]");
+
+  const lightbox = document.getElementById("lightbox") as HTMLElement | null;
+  const lbImg = document.getElementById("lb-img") as HTMLImageElement | null;
+  const lbCounter = document.getElementById("lb-counter");
+  const lbCaption = document.getElementById("lb-caption");
+  const lbClose = document.getElementById("lb-close");
+  const lbPrev = document.getElementById("lb-prev");
+  const lbNext = document.getElementById("lb-next");
+
+  let currentFilter = "all";
+  let visible: HTMLButtonElement[] = [];
+  let cursor = 0;
+  let lastFocused: HTMLElement | null = null;
+
+  const computeVisible = () => {
+    visible = shots.filter((s) => !s.hidden);
+  };
+
+  const applyFilter = (slug: string) => {
+    currentFilter = slug;
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === slug)));
+    shots.forEach((s) => {
+      s.hidden = slug !== "all" && s.dataset.cat !== slug;
+    });
+
+    const btn = buttons.find((b) => b.dataset.filter === slug);
+    if (btn) {
+      if (titleEl) titleEl.textContent = btn.dataset.title ?? "";
+      if (metaEl) metaEl.textContent = btn.dataset.meta ?? "";
+      if (bodyEl) bodyEl.textContent = btn.dataset.body ?? "";
+    }
+    computeVisible();
+  };
+
+  buttons.forEach((b) => b.addEventListener("click", () => applyFilter(b.dataset.filter ?? "all")));
+  applyFilter("all");
+
+  const pad = (n: number) => String(n).padStart(2, "0");
+
+  const show = (index: number) => {
+    if (!visible.length || !lbImg) return;
+    cursor = (index + visible.length) % visible.length;
+    const shot = visible[cursor];
+    const img = shot.querySelector("img");
+    if (!img) return;
+
+    lbImg.src = shot.dataset.full || img.currentSrc || img.src;
+    lbImg.alt = img.alt;
+    if (lbCounter) lbCounter.textContent = `${pad(cursor + 1)} / ${pad(visible.length)}`;
+    if (lbCaption) lbCaption.textContent = img.alt;
+  };
+
+  const openAt = (shot: HTMLButtonElement) => {
+    lastFocused = shot;
+    computeVisible();
+    const i = visible.indexOf(shot);
+    if (lightbox) {
+      lightbox.hidden = false;
+      document.body.style.overflow = "hidden";
+    }
+    show(i < 0 ? 0 : i);
+    lbClose?.focus();
+  };
+
+  const close = () => {
+    if (lightbox) lightbox.hidden = true;
+    document.body.style.overflow = "";
+    lastFocused?.focus();
+  };
+
+  shots.forEach((s) => s.addEventListener("click", () => openAt(s)));
+  lbClose?.addEventListener("click", close);
+  lbPrev?.addEventListener("click", () => show(cursor - 1));
+  lbNext?.addEventListener("click", () => show(cursor + 1));
+  lightbox?.addEventListener("click", (e) => {
+    if (e.target === lightbox) close();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (!lightbox || lightbox.hidden) return;
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowRight") show(cursor + 1);
+    if (e.key === "ArrowLeft") show(cursor - 1);
+  });
+
+  // swipe di layar sentuh
+  let startX = 0;
+  lightbox?.addEventListener("touchstart", (e) => (startX = e.touches[0]?.clientX ?? 0), { passive: true });
+  lightbox?.addEventListener("touchend", (e) => {
+    const dx = (e.changedTouches[0]?.clientX ?? 0) - startX;
+    if (Math.abs(dx) > 50) show(cursor + (dx < 0 ? 1 : -1));
+  });
+</script>

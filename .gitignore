@@ -1,0 +1,15 @@
+# build & deps
+node_modules/
+dist/
+.astro/
+.vite/
+
+# logs
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp

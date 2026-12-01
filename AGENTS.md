@@ -1,0 +1,53 @@
+# AGENTS.md — Konvensi Proyek
+
+Situs company profile statis (Astro 5 + Tailwind v4) untuk perusahaan manajemen acara edukasi & permainan.
+Baca ini sebelum mengubah apa pun.
+
+## Perintah
+
+```bash
+npm run assets   # regenerasi public/img/** + src/data/gallery.json dari folder aset
+npm run og       # regenerasi public/img/og.jpg (1200x630)
+npm run dev      # dev server :4321
+npm run build    # dist/ statis
+```
+
+## Aturan keras
+
+1. **`src/data/gallery.json` dan `public/img/**` adalah hasil generate.** Jangan diedit manual — ubah
+   `scripts/prepare-assets.mjs` lalu jalankan `npm run assets`.
+2. **Copy tidak boleh dikarang.** Semua angka/klaim harus bisa dilacak ke nama folder di
+   `Asset Company Profile/` atau dikonfirmasi pemilik. Lihat tabel sumber di `README.md`.
+3. **Nama folder aset = kunci.** Kalau ada folder baru, tambahkan entri di `CATEGORIES`
+   (`scripts/prepare-assets.mjs`); skrip akan gagal keras kalau pemetaan tidak sinkron. Itu disengaja.
+4. **Jangan pakai `astro:assets`/`sharp` saat runtime halaman.** Pipeline gambar sudah dipisah ke script;
+   halaman hanya memakai `<img srcset>` biasa supaya `dist/` bisa di-upload ke hosting apa pun.
+5. **Nol dependency klien.** Tidak ada framework JS, tidak ada analitik, tidak ada font loader JS.
+   Interaksi (nav, filter, lightbox, reveal) ditulis sebagai `<script>` vanilla di komponen.
+6. **Aksesibilitas bukan opsional.** Setiap gambar wajib `alt` deskriptif + `width`/`height`; kontrol
+   interaktif wajib nama aksesibel; animasi wajib menghormati `prefers-reduced-motion`.
+7. **Reveal animation bergantung pada kelas `.js`** di `<html>`. Jangan hapus fallback itu — tanpa JS,
+   konten harus tetap terlihat.
+
+## Struktur
+
+```
+scripts/prepare-assets.mjs  pipeline gambar + manifest galeri
+scripts/make-og.mjs         generator OG image
+src/data/site.ts            brand, kontak, layanan, proses, FAQ, statistik
+src/data/gallery.json       generate — manifest kategori + foto
+src/components/*.astro      satu komponen per seksi
+src/styles/global.css       token @theme + kelas komponen
+```
+
+## Token desain
+
+Palette & tipografi ada di `@theme` (`src/styles/global.css`): `ink`, `cream`, `paper`, `line`, `amber`,
+`coral`, `teal`, `plum`. Font: Bricolage Grotesque (display), Plus Jakarta Sans (body).
+
+Kalau mengganti warna, ganti di `@theme` — jangan hardcode hex di komponen. Pengecualian yang sudah ada:
+gradien CTA dan scrim OG image.
+
+## Yang masih perlu konfirmasi pemilik
+
+Lihat bagian "Belum dikonfirmasi" di `README.md` (nama brand, nomor WhatsApp, domain, izin foto).

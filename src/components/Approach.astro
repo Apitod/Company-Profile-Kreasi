@@ -1,0 +1,42 @@
+---
+import { process, reasons } from "../data/site";
+---
+
+<section class="section" id="cara-kerja">
+  <div class="shell">
+    <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+      <div class="lg:sticky lg:top-24 lg:self-start" data-reveal>
+        <p class="eyebrow">Cara kerja</p>
+        <h2 class="display-lg mt-4">Empat langkah,<br />tidak berubah<br />tiap acara.</h2>
+        <p class="lede mt-5 max-w-[34ch]">
+          Semakin ramai acaranya, semakin sederhana alurnya. Yang bertambah cuma jumlah kru dan titik kendali.
+        </p>
+      </div>
+
+      <ol class="grid gap-3" role="list">
+        {
+          process.map((p) => (
+            <li class="card flex gap-5 p-5 sm:p-6" data-reveal>
+              <span class="num shrink-0 text-[1.5rem] font-extrabold leading-none text-amber">{p.step}</span>
+              <div>
+                <h3 class="text-[1.05rem] font-bold tracking-tight">{p.title}</h3>
+                <p class="mt-1.5 text-[0.93rem] leading-relaxed text-ink-soft">{p.body}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+
+    <div class="mt-16 grid gap-4 border-t border-line pt-12 sm:grid-cols-2 lg:grid-cols-4" data-reveal>
+      {
+        reasons.map((r) => (
+          <div class="flex flex-col gap-2">
+            <h3 class="text-[0.98rem] font-bold tracking-tight">{r.title}</h3>
+            <p class="text-[0.9rem] leading-relaxed text-ink-soft">{r.body}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

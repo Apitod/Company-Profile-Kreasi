@@ -1,0 +1,19 @@
+{
+  "name": "company-profile-pak-zul",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "assets": "node scripts/prepare-assets.mjs",
+    "og": "node scripts/make-og.mjs",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.1.13",
+    "astro": "^5.14.1",
+    "sharp": "^0.34.4",
+    "tailwindcss": "^4.1.13"
+  }
+}
