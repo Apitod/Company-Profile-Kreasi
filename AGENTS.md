@@ -42,11 +42,15 @@ src/styles/global.css       token @theme + kelas komponen
 
 ## Token desain
 
-Palette & tipografi ada di `@theme` (`src/styles/global.css`): `ink`, `cream`, `paper`, `line`, `amber`,
-`coral`, `teal`, `plum`. Font: Bricolage Grotesque (display), Plus Jakarta Sans (body).
+Palette childish (biru + kuning + coral/mint sebagai aksen): `ink`, `cream`, `paper`, `line`, `blue`,
+`blue-deep`, `blue-soft`, `sky`, `amber`, `amber-soft`, `coral`, `teal`, `plum`.
+Font: Bricolage Grotesque (display), Plus Jakarta Sans (body).
 
 Kalau mengganti warna, ganti di `@theme` — jangan hardcode hex di komponen. Pengecualian yang sudah ada:
-gradien CTA dan scrim OG image.
+gradien CTA, scrim OG image, dan favicon.
+
+**Kontras:** `#2a63f0` dipilih karena putih di atasnya = 5.07:1 (lolos AA). Jangan dicerahkan tanpa
+mengecek ulang — versi `#2f6bff` cuma 4.49:1 dan gagal tipis.
 
 ## Yang masih perlu konfirmasi pemilik
 

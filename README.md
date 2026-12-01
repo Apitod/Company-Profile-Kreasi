@@ -100,9 +100,34 @@ Semua angka dan klaim diambil dari **nama folder aset**, bukan karangan:
 
 Situs statis murni, tidak butuh Node di server.
 
-**Hostinger (shared hosting):** upload isi `dist/` ke `public_html/`.
+### Build dengan domain yang benar
 
-**VPS + nginx:**
+`canonical` dan `og:image` mengikuti env `SITE_URL` — wajib diisi saat build produksi, kalau tidak
+defaultnya `https://example.com` dan kartu pratinjau WhatsApp akan rusak.
+
+```bash
+SITE_URL=https://domain-anda.id npm run build
+```
+
+### Demo cepat tanpa hosting (tunnel)
+
+```bash
+npm run build
+npx astro preview --port 4321 --host 127.0.0.1
+
+# terminal lain
+cloudflared tunnel --url http://127.0.0.1:4321 --http-host-header 127.0.0.1
+```
+
+`--http-host-header` wajib: tanpa itu `astro preview` menolak Host header dari domain tunnel (403).
+Link `*.trycloudflare.com` hanya hidup selama proses tunnel dan laptop menyala — cukup untuk
+menunjukkan ke klien, bukan untuk produksi.
+
+### Hostinger (shared hosting)
+
+Upload isi `dist/` ke `public_html/`.
+
+### VPS + nginx
 
 ```nginx
 server {
