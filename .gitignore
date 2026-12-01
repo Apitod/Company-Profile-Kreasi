@@ -14,5 +14,7 @@ pnpm-debug.log*
 Thumbs.db
 *.swp
 
-# GitHub Pages build (harus ikut ter-commit)
-!docs/
+
+# output build lokal
+/docs/
+.vercel/

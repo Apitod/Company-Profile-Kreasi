@@ -8,8 +8,7 @@
     "og": "node scripts/make-og.mjs",
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview",
-    "build:pages": "SITE_URL=https://apitod.github.io BASE_PATH=/Company-Profile-Kreasi astro build --outDir docs && touch docs/.nojekyll"
+    "preview": "astro preview"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.13",
