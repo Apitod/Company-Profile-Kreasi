@@ -198,10 +198,21 @@ EXTRA_ROWS = [
     {"title": "Living Plaza", "year": "2006", "audience": "1.200 peserta"},
 ]
 
+# Acara yang selalu ditaruh paling atas, urut sesuai daftar ini.
+PIN_FIRST = ["Living Plaza"]
+
 table_rows = [
     {"title": c["title"], "year": c["year"], "audience": c["audience"]} for c in cats
 ] + EXTRA_ROWS
-table_rows.sort(key=lambda r: (0 if r["year"] else 1, -(int(r["year"]) if r["year"] else 0)))
+
+
+def urut(r):
+    if r["title"] in PIN_FIRST:
+        return (0, PIN_FIRST.index(r["title"]), 0)
+    return (1, 0 if r["year"] else 1, -(int(r["year"]) if r["year"] else 0))
+
+
+table_rows.sort(key=urut)
 named_partners = [p["name"] for p in PARTNERS["partners"] if not p["name"].lower().startswith("mitra ")]
 
 total_photos = GALLERY["totalPhotos"]
