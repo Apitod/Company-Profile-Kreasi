@@ -125,8 +125,8 @@ export const stats = {
   /** Angka dihitung dari nama folder aset, bukan klaim pemasaran. */
   carnivalParticipants: "22.000+",
   carnivalNote: "peserta karnaval 2016–2018",
-  yearRange: "2013–2026",
-  yearNote: "rentang dokumentasi",
+  yearRange: "2006",
+  yearNote: "melayani sejak",
 };
 
 export const galleryMeta = (data: GalleryData) => ({

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T02:00:16.074Z",
+  "generatedAt": "2026-12-09T05:30:57.725Z",
   "categoryCount": 12,
   "totalPhotos": 72,
   "categories": [
@@ -11,7 +11,7 @@
       "year": "2026",
       "period": "April – Juni 2026",
       "place": "TSM Mall",
-      "audience": null,
+      "audience": "3.000 peserta",
       "blurb": "Rangkaian permainan dan aktivitas anak selama tiga bulan di area mall, dirancang agar pengunjung bisa ikut bermain tanpa perlu mendaftar jauh hari.",
       "photoCount": 12,
       "photos": [
@@ -219,7 +219,7 @@
       "year": "2026",
       "period": "Oktober – Desember (2,5 bulan)",
       "place": "Fruit City",
-      "audience": null,
+      "audience": "3.500 peserta",
       "blurb": "Program bermain bertema buah yang berjalan 2,5 bulan: stan permainan, area kreasi, dan pendampingan anak sepanjang hari.",
       "photoCount": 15,
       "photos": [
@@ -532,10 +532,10 @@
       "folder": "jalan sehat lorong wisata tahun 2022",
       "title": "Jalan Sehat Lorong Wisata",
       "kind": "Jalan sehat",
-      "year": "2022",
-      "period": "2022",
+      "year": "2020",
+      "period": "2020",
       "place": "Lorong Wisata",
-      "audience": null,
+      "audience": "±4.000 peserta",
       "blurb": "Jalan sehat komunitas yang memakai lorong wisata sebagai rute, lengkap dengan titik permainan dan doorprize di garis finis.",
       "photoCount": 6,
       "photos": [
@@ -557,7 +557,7 @@
           ],
           "width": 1599,
           "height": 718,
-          "alt": "Jalan Sehat Lorong Wisata 2022 di Lorong Wisata — dokumentasi 1"
+          "alt": "Jalan Sehat Lorong Wisata 2020 di Lorong Wisata — dokumentasi 1"
         },
         {
           "src": "/img/jalan-sehat-lorong-wisata-2022/02-1599.webp",
@@ -577,7 +577,7 @@
           ],
           "width": 1599,
           "height": 718,
-          "alt": "Jalan Sehat Lorong Wisata 2022 di Lorong Wisata — dokumentasi 2"
+          "alt": "Jalan Sehat Lorong Wisata 2020 di Lorong Wisata — dokumentasi 2"
         },
         {
           "src": "/img/jalan-sehat-lorong-wisata-2022/03-718.webp",
@@ -593,7 +593,7 @@
           ],
           "width": 718,
           "height": 1599,
-          "alt": "Jalan Sehat Lorong Wisata 2022 di Lorong Wisata — dokumentasi 3"
+          "alt": "Jalan Sehat Lorong Wisata 2020 di Lorong Wisata — dokumentasi 3"
         },
         {
           "src": "/img/jalan-sehat-lorong-wisata-2022/04-1599.webp",
@@ -613,7 +613,7 @@
           ],
           "width": 1599,
           "height": 718,
-          "alt": "Jalan Sehat Lorong Wisata 2022 di Lorong Wisata — dokumentasi 4"
+          "alt": "Jalan Sehat Lorong Wisata 2020 di Lorong Wisata — dokumentasi 4"
         },
         {
           "src": "/img/jalan-sehat-lorong-wisata-2022/05-1599.webp",
@@ -633,7 +633,7 @@
           ],
           "width": 1599,
           "height": 718,
-          "alt": "Jalan Sehat Lorong Wisata 2022 di Lorong Wisata — dokumentasi 5"
+          "alt": "Jalan Sehat Lorong Wisata 2020 di Lorong Wisata — dokumentasi 5"
         },
         {
           "src": "/img/jalan-sehat-lorong-wisata-2022/06-1599.webp",
@@ -653,7 +653,7 @@
           ],
           "width": 1599,
           "height": 718,
-          "alt": "Jalan Sehat Lorong Wisata 2022 di Lorong Wisata — dokumentasi 6"
+          "alt": "Jalan Sehat Lorong Wisata 2020 di Lorong Wisata — dokumentasi 6"
         }
       ],
       "duplicateOf": null,
@@ -1035,6 +1035,142 @@
       "needsRealPhotos": false
     },
     {
+      "slug": "jalan-sehat-bersama-artis-gunawan",
+      "folder": "jalan sehat Bersama Artis Gunawan",
+      "title": "Jalan Sehat Bersama Artis",
+      "kind": "Jalan sehat",
+      "year": "2014",
+      "period": "2014",
+      "place": null,
+      "audience": "±4.000 peserta",
+      "blurb": "Jalan sehat yang menghadirkan artis sebagai bintang tamu, dengan pengaturan panggung, rute, dan pengamanan kerumunan.",
+      "photoCount": 6,
+      "photos": [
+        {
+          "src": "/img/jalan-sehat-bersama-artis-gunawan/01-1600.webp",
+          "sources": [
+            {
+              "w": 480,
+              "file": "/img/jalan-sehat-bersama-artis-gunawan/01-480.webp"
+            },
+            {
+              "w": 960,
+              "file": "/img/jalan-sehat-bersama-artis-gunawan/01-960.webp"
+            },
+            {
+              "w": 1600,
+              "file": "/img/jalan-sehat-bersama-artis-gunawan/01-1600.webp"
+            }
+          ],
+          "width": 1600,
+          "height": 1200,
+          "alt": "Jalan Sehat Bersama Artis 2014 — dokumentasi 1"
+        },
+        {
+          "src": "/img/jalan-sehat-bersama-artis-gunawan/02-1600.webp",
+          "sources": [
+            {
+              "w": 480,
+              "file": "/img/jalan-sehat-bersama-artis-gunawan/02-480.webp"
+            },
+            {
+              "w": 960,
+              "file": "/img/jalan-sehat-bersama-artis-gunawan/02-960.webp"
+            },
+            {
+              "w": 1600,
+              "file": "/img/jalan-sehat-bersama-artis-gunawan/02-1600.webp"
+            }
+          ],
+          "width": 1600,
+          "height": 1200,
+          "alt": "Jalan Sehat Bersama Artis 2014 — dokumentasi 2"
+        },
+        {
+          "src": "/img/jalan-sehat-bersama-artis-gunawan/03-1600.webp",
+          "sources": [
+            {
+              "w": 480,
+              "file": "/img/jalan-sehat-bersama-artis-gunawan/03-480.webp"
+            },
+            {
+              "w": 960,
+              "file": "/img/jalan-sehat-bersama-artis-gunawan/03-960.webp"
+            },
+            {
+              "w": 1600,
+              "file": "/img/jalan-sehat-bersama-artis-gunawan/03-1600.webp"
+            }
+          ],
+          "width": 1600,
+          "height": 1200,
+          "alt": "Jalan Sehat Bersama Artis 2014 — dokumentasi 3"
+        },
+        {
+          "src": "/img/jalan-sehat-bersama-artis-gunawan/04-1600.webp",
+          "sources": [
+            {
+              "w": 480,
+              "file": "/img/jalan-sehat-bersama-artis-gunawan/04-480.webp"
+            },
+            {
+              "w": 960,
+              "file": "/img/jalan-sehat-bersama-artis-gunawan/04-960.webp"
+            },
+            {
+              "w": 1600,
+              "file": "/img/jalan-sehat-bersama-artis-gunawan/04-1600.webp"
+            }
+          ],
+          "width": 1600,
+          "height": 1200,
+          "alt": "Jalan Sehat Bersama Artis 2014 — dokumentasi 4"
+        },
+        {
+          "src": "/img/jalan-sehat-bersama-artis-gunawan/05-1600.webp",
+          "sources": [
+            {
+              "w": 480,
+              "file": "/img/jalan-sehat-bersama-artis-gunawan/05-480.webp"
+            },
+            {
+              "w": 960,
+              "file": "/img/jalan-sehat-bersama-artis-gunawan/05-960.webp"
+            },
+            {
+              "w": 1600,
+              "file": "/img/jalan-sehat-bersama-artis-gunawan/05-1600.webp"
+            }
+          ],
+          "width": 1600,
+          "height": 1200,
+          "alt": "Jalan Sehat Bersama Artis 2014 — dokumentasi 5"
+        },
+        {
+          "src": "/img/jalan-sehat-bersama-artis-gunawan/06-1600.webp",
+          "sources": [
+            {
+              "w": 480,
+              "file": "/img/jalan-sehat-bersama-artis-gunawan/06-480.webp"
+            },
+            {
+              "w": 960,
+              "file": "/img/jalan-sehat-bersama-artis-gunawan/06-960.webp"
+            },
+            {
+              "w": 1600,
+              "file": "/img/jalan-sehat-bersama-artis-gunawan/06-1600.webp"
+            }
+          ],
+          "width": 1600,
+          "height": 1200,
+          "alt": "Jalan Sehat Bersama Artis 2014 — dokumentasi 6"
+        }
+      ],
+      "duplicateOf": null,
+      "needsRealPhotos": false
+    },
+    {
       "slug": "try-out-siswa-2013",
       "folder": "Try out Siswa Tahun 2013",
       "title": "Try Out Siswa",
@@ -1042,7 +1178,7 @@
       "year": "2013",
       "period": "2013",
       "place": null,
-      "audience": null,
+      "audience": "±5.000 siswa",
       "blurb": "Penyelenggaraan try out berskala siswa: distribusi naskah, pengawasan ruang, dan rekap hasil.",
       "photoCount": 2,
       "photos": [
@@ -1083,142 +1219,6 @@
       "needsRealPhotos": false
     },
     {
-      "slug": "jalan-sehat-bersama-artis-gunawan",
-      "folder": "jalan sehat Bersama Artis Gunawan",
-      "title": "Jalan Sehat Bersama Artis",
-      "kind": "Jalan sehat",
-      "year": null,
-      "period": null,
-      "place": null,
-      "audience": null,
-      "blurb": "Jalan sehat yang menghadirkan artis sebagai bintang tamu, dengan pengaturan panggung, rute, dan pengamanan kerumunan.",
-      "photoCount": 6,
-      "photos": [
-        {
-          "src": "/img/jalan-sehat-bersama-artis-gunawan/01-1600.webp",
-          "sources": [
-            {
-              "w": 480,
-              "file": "/img/jalan-sehat-bersama-artis-gunawan/01-480.webp"
-            },
-            {
-              "w": 960,
-              "file": "/img/jalan-sehat-bersama-artis-gunawan/01-960.webp"
-            },
-            {
-              "w": 1600,
-              "file": "/img/jalan-sehat-bersama-artis-gunawan/01-1600.webp"
-            }
-          ],
-          "width": 1600,
-          "height": 1200,
-          "alt": "Jalan Sehat Bersama Artis — dokumentasi 1"
-        },
-        {
-          "src": "/img/jalan-sehat-bersama-artis-gunawan/02-1600.webp",
-          "sources": [
-            {
-              "w": 480,
-              "file": "/img/jalan-sehat-bersama-artis-gunawan/02-480.webp"
-            },
-            {
-              "w": 960,
-              "file": "/img/jalan-sehat-bersama-artis-gunawan/02-960.webp"
-            },
-            {
-              "w": 1600,
-              "file": "/img/jalan-sehat-bersama-artis-gunawan/02-1600.webp"
-            }
-          ],
-          "width": 1600,
-          "height": 1200,
-          "alt": "Jalan Sehat Bersama Artis — dokumentasi 2"
-        },
-        {
-          "src": "/img/jalan-sehat-bersama-artis-gunawan/03-1600.webp",
-          "sources": [
-            {
-              "w": 480,
-              "file": "/img/jalan-sehat-bersama-artis-gunawan/03-480.webp"
-            },
-            {
-              "w": 960,
-              "file": "/img/jalan-sehat-bersama-artis-gunawan/03-960.webp"
-            },
-            {
-              "w": 1600,
-              "file": "/img/jalan-sehat-bersama-artis-gunawan/03-1600.webp"
-            }
-          ],
-          "width": 1600,
-          "height": 1200,
-          "alt": "Jalan Sehat Bersama Artis — dokumentasi 3"
-        },
-        {
-          "src": "/img/jalan-sehat-bersama-artis-gunawan/04-1600.webp",
-          "sources": [
-            {
-              "w": 480,
-              "file": "/img/jalan-sehat-bersama-artis-gunawan/04-480.webp"
-            },
-            {
-              "w": 960,
-              "file": "/img/jalan-sehat-bersama-artis-gunawan/04-960.webp"
-            },
-            {
-              "w": 1600,
-              "file": "/img/jalan-sehat-bersama-artis-gunawan/04-1600.webp"
-            }
-          ],
-          "width": 1600,
-          "height": 1200,
-          "alt": "Jalan Sehat Bersama Artis — dokumentasi 4"
-        },
-        {
-          "src": "/img/jalan-sehat-bersama-artis-gunawan/05-1600.webp",
-          "sources": [
-            {
-              "w": 480,
-              "file": "/img/jalan-sehat-bersama-artis-gunawan/05-480.webp"
-            },
-            {
-              "w": 960,
-              "file": "/img/jalan-sehat-bersama-artis-gunawan/05-960.webp"
-            },
-            {
-              "w": 1600,
-              "file": "/img/jalan-sehat-bersama-artis-gunawan/05-1600.webp"
-            }
-          ],
-          "width": 1600,
-          "height": 1200,
-          "alt": "Jalan Sehat Bersama Artis — dokumentasi 5"
-        },
-        {
-          "src": "/img/jalan-sehat-bersama-artis-gunawan/06-1600.webp",
-          "sources": [
-            {
-              "w": 480,
-              "file": "/img/jalan-sehat-bersama-artis-gunawan/06-480.webp"
-            },
-            {
-              "w": 960,
-              "file": "/img/jalan-sehat-bersama-artis-gunawan/06-960.webp"
-            },
-            {
-              "w": 1600,
-              "file": "/img/jalan-sehat-bersama-artis-gunawan/06-1600.webp"
-            }
-          ],
-          "width": 1600,
-          "height": 1200,
-          "alt": "Jalan Sehat Bersama Artis — dokumentasi 6"
-        }
-      ],
-      "duplicateOf": null,
-      "needsRealPhotos": false
-    },
-    {
       "slug": "jalan-sehat",
       "folder": "Jalan Sehat",
       "title": "Jalan Sehat",
@@ -1226,7 +1226,7 @@
       "year": null,
       "period": null,
       "place": null,
-      "audience": null,
+      "audience": "±4.000 siswa",
       "blurb": "Registrasi dan titik kumpul peserta jalan sehat: meja pendaftaran, tim lapangan berseragam, dan area parkir yang dipakai sebagai lokasi acara.",
       "photoCount": 3,
       "photos": [
@@ -1498,7 +1498,7 @@
       "year": null,
       "period": null,
       "place": null,
-      "audience": null,
+      "audience": "±400–500 siswa",
       "blurb": "Format mewarnai di media payung: kanvas besar, kerja kelompok, dan hasil karya yang bisa langsung dipajang.",
       "photoCount": 3,
       "photos": [

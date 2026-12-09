@@ -37,7 +37,7 @@ const CATEGORIES = [
     year: null,
     period: null,
     place: null,
-    audience: null,
+    audience: "±4.000 siswa",
     blurb:
       "Registrasi dan titik kumpul peserta jalan sehat: meja pendaftaran, tim lapangan berseragam, dan area parkir yang dipakai sebagai lokasi acara.",
   },
@@ -49,7 +49,7 @@ const CATEGORIES = [
     year: "2026",
     period: "April – Juni 2026",
     place: "TSM Mall",
-    audience: null,
+    audience: "3.000 peserta",
     blurb:
       "Rangkaian permainan dan aktivitas anak selama tiga bulan di area mall, dirancang agar pengunjung bisa ikut bermain tanpa perlu mendaftar jauh hari.",
   },
@@ -61,7 +61,7 @@ const CATEGORIES = [
     year: "2026",
     period: "Oktober – Desember (2,5 bulan)",
     place: "Fruit City",
-    audience: null,
+    audience: "3.500 peserta",
     blurb:
       "Program bermain bertema buah yang berjalan 2,5 bulan: stan permainan, area kreasi, dan pendampingan anak sepanjang hari.",
   },
@@ -70,10 +70,10 @@ const CATEGORIES = [
     folder: "jalan sehat lorong wisata tahun 2022",
     title: "Jalan Sehat Lorong Wisata",
     kind: "Jalan sehat",
-    year: "2022",
-    period: "2022",
+    year: "2020",
+    period: "2020",
     place: "Lorong Wisata",
-    audience: null,
+    audience: "±4.000 peserta",
     blurb:
       "Jalan sehat komunitas yang memakai lorong wisata sebagai rute, lengkap dengan titik permainan dan doorprize di garis finis.",
   },
@@ -135,7 +135,7 @@ const CATEGORIES = [
     year: "2013",
     period: "2013",
     place: null,
-    audience: null,
+    audience: "±5.000 siswa",
     blurb:
       "Penyelenggaraan try out berskala siswa: distribusi naskah, pengawasan ruang, dan rekap hasil.",
   },
@@ -171,7 +171,7 @@ const CATEGORIES = [
     year: null,
     period: null,
     place: null,
-    audience: null,
+    audience: "±400–500 siswa",
     blurb:
       "Format mewarnai di media payung: kanvas besar, kerja kelompok, dan hasil karya yang bisa langsung dipajang.",
   },
@@ -182,10 +182,10 @@ const CATEGORIES = [
     kind: "Jalan sehat",
     /** Klaim foto lebih dulu: 6 file di folder ini juga tersalin di folder Cerdas Cermat. */
     claimPriority: 1,
-    year: null,
-    period: null,
+    year: "2014",
+    period: "2014",
     place: null,
-    audience: null,
+    audience: "±4.000 peserta",
     blurb:
       "Jalan sehat yang menghadirkan artis sebagai bintang tamu, dengan pengaturan panggung, rute, dan pengamanan kerumunan.",
   },

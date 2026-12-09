@@ -192,7 +192,16 @@ def table(doc, headers, rows, widths=None, header_fill="16213E"):
 
 # ---------------------------------------------------------------- data
 cats = [c for c in GALLERY["categories"] if c["photoCount"] > 0]
-cats.sort(key=lambda c: (0 if c["year"] else 1, -(int(c["year"]) if c["year"] else 0)))
+
+# Acara yang tidak punya folder dokumentasi, tapi tercatat oleh pemilik.
+EXTRA_ROWS = [
+    {"title": "Living Plaza", "year": "2006", "audience": "1.200 peserta"},
+]
+
+table_rows = [
+    {"title": c["title"], "year": c["year"], "audience": c["audience"]} for c in cats
+] + EXTRA_ROWS
+table_rows.sort(key=lambda r: (0 if r["year"] else 1, -(int(r["year"]) if r["year"] else 0)))
 named_partners = [p["name"] for p in PARTNERS["partners"] if not p["name"].lower().startswith("mitra ")]
 
 total_photos = GALLERY["totalPhotos"]
@@ -253,7 +262,7 @@ doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
 h1(doc, "1. Ringkasan")
 para(doc,
      f"{BRAND} adalah penyelenggara acara yang menangani perencanaan sekaligus eksekusi kegiatan edukasi "
-     f"dan permainan untuk anak, sekolah, komunitas, dan pusat perbelanjaan. Sejak 2013 kami mengerjakan "
+     f"dan permainan untuk anak, sekolah, komunitas, dan pusat perbelanjaan. Sejak 2006 kami mengerjakan "
      f"karnaval berskala ribuan peserta, lomba anak, jalan sehat, hingga program bermain yang berjalan "
      f"berbulan-bulan di area mal.")
 para(doc,
@@ -300,10 +309,8 @@ h1(doc, "4. Rekam Jejak")
 para(doc, "Sebagian acara yang dokumentasinya kami simpan dan izinkan ditampilkan.", after=8)
 
 rows = []
-for i, c in enumerate(cats, start=1):
-    tahun = c["year"] or "—"
-    peserta = c["audience"] or "—"
-    rows.append([i, c["title"], tahun, peserta])
+for i, c in enumerate(table_rows, start=1):
+    rows.append([i, c["title"], c["year"] or "—", c["audience"] or "—"])
 
 table(doc, ["No", "Acara", "Tahun", "Peserta"], rows, widths=[1.4, 7.6, 2.0, 4.4])
 
@@ -360,4 +367,4 @@ para(doc, f"wa.me/{PHONE_WA}", size=9.5, color=GREY, after=2)
 OUT.parent.mkdir(parents=True, exist_ok=True)
 doc.save(OUT)
 print(f"OK  {OUT.relative_to(ROOT)}")
-print(f"    {len(cats)} acara di tabel rekam jejak, {len(named_partners)} mitra")
+print(f"    {len(table_rows)} acara di tabel rekam jejak, {len(named_partners)} mitra")
