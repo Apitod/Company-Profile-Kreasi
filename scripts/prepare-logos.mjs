@@ -17,6 +17,7 @@ const ROOT = process.cwd();
 const PDF = path.join(ROOT, "Asset Company Profile", "LogoMitraKreasiManajemen.pdf");
 const OUT = path.join(ROOT, "public", "img", "mitra");
 const DATA = path.join(ROOT, "src", "data", "partners.json");
+const LOGO_VERSION = 2; // naikkan tiap regenerasi: URL aset di-cache immutable 1 tahun
 const MAX_W = 400;
 const MAX_H = 200;
 
@@ -240,7 +241,7 @@ const main = async () => {
     partners.push({
       slug,
       name,
-      file: `/img/mitra/${slug}.webp`,
+      file: `/img/mitra/${slug}.webp?v=${LOGO_VERSION}`,
       width: meta.width,
       height: meta.height,
       ratio: +( (meta.width ?? 1) / (meta.height ?? 1) ).toFixed(3),

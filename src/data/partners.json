@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-09T02:12:18.184Z",
+  "generatedAt": "2026-12-09T02:16:57.019Z",
   "count": 32,
   "partners": [
     {
       "slug": "pasar-segar-makassar",
       "name": "Pasar Segar Makassar",
-      "file": "/img/mitra/pasar-segar-makassar.webp",
+      "file": "/img/mitra/pasar-segar-makassar.webp?v=2",
       "width": 195,
       "height": 148,
       "ratio": 1.318
@@ -13,7 +13,7 @@
     {
       "slug": "unilever",
       "name": "Unilever",
-      "file": "/img/mitra/unilever.webp",
+      "file": "/img/mitra/unilever.webp?v=2",
       "width": 126,
       "height": 142,
       "ratio": 0.887
@@ -21,7 +21,7 @@
     {
       "slug": "konicare",
       "name": "Konicare",
-      "file": "/img/mitra/konicare.webp",
+      "file": "/img/mitra/konicare.webp?v=2",
       "width": 152,
       "height": 57,
       "ratio": 2.667
@@ -29,7 +29,7 @@
     {
       "slug": "yatim-mandiri",
       "name": "Yayasan Yatim Mandiri",
-      "file": "/img/mitra/yatim-mandiri.webp",
+      "file": "/img/mitra/yatim-mandiri.webp?v=2",
       "width": 116,
       "height": 82,
       "ratio": 1.415
@@ -37,7 +37,7 @@
     {
       "slug": "kampung-dongeng-indonesia",
       "name": "Kampung Dongeng Indonesia",
-      "file": "/img/mitra/kampung-dongeng-indonesia.webp",
+      "file": "/img/mitra/kampung-dongeng-indonesia.webp?v=2",
       "width": 191,
       "height": 90,
       "ratio": 2.122
@@ -45,7 +45,7 @@
     {
       "slug": "mitra-universitas",
       "name": "Mitra perguruan tinggi",
-      "file": "/img/mitra/mitra-universitas.webp",
+      "file": "/img/mitra/mitra-universitas.webp?v=2",
       "width": 194,
       "height": 180,
       "ratio": 1.078
@@ -53,7 +53,7 @@
     {
       "slug": "joyland",
       "name": "Joyland Wahana Keluarga",
-      "file": "/img/mitra/joyland.webp",
+      "file": "/img/mitra/joyland.webp?v=2",
       "width": 143,
       "height": 83,
       "ratio": 1.723
@@ -61,7 +61,7 @@
     {
       "slug": "fruit-city",
       "name": "Fruit City — Creativity for Fun",
-      "file": "/img/mitra/fruit-city.webp",
+      "file": "/img/mitra/fruit-city.webp?v=2",
       "width": 202,
       "height": 148,
       "ratio": 1.365
@@ -69,7 +69,7 @@
     {
       "slug": "mitra-produk-segar",
       "name": "Mitra produk segar",
-      "file": "/img/mitra/mitra-produk-segar.webp",
+      "file": "/img/mitra/mitra-produk-segar.webp?v=2",
       "width": 176,
       "height": 147,
       "ratio": 1.197
@@ -77,7 +77,7 @@
     {
       "slug": "living-plaza",
       "name": "Living Plaza",
-      "file": "/img/mitra/living-plaza.webp",
+      "file": "/img/mitra/living-plaza.webp?v=2",
       "width": 118,
       "height": 38,
       "ratio": 3.105
@@ -85,7 +85,7 @@
     {
       "slug": "berita-kota-makassar",
       "name": "Berita Kota Makassar",
-      "file": "/img/mitra/berita-kota-makassar.webp",
+      "file": "/img/mitra/berita-kota-makassar.webp?v=2",
       "width": 186,
       "height": 41,
       "ratio": 4.537
@@ -93,7 +93,7 @@
     {
       "slug": "anggar-sonya",
       "name": "Anggar Sonya",
-      "file": "/img/mitra/anggar-sonya.webp",
+      "file": "/img/mitra/anggar-sonya.webp?v=2",
       "width": 200,
       "height": 200,
       "ratio": 1
@@ -101,7 +101,7 @@
     {
       "slug": "pemerintah-kota-makassar",
       "name": "Pemerintah Kota Makassar",
-      "file": "/img/mitra/pemerintah-kota-makassar.webp",
+      "file": "/img/mitra/pemerintah-kota-makassar.webp?v=2",
       "width": 125,
       "height": 146,
       "ratio": 0.856
@@ -109,7 +109,7 @@
     {
       "slug": "dinas-pendidikan-kota-makassar",
       "name": "Dinas Pendidikan Kota Makassar",
-      "file": "/img/mitra/dinas-pendidikan-kota-makassar.webp",
+      "file": "/img/mitra/dinas-pendidikan-kota-makassar.webp?v=2",
       "width": 183,
       "height": 148,
       "ratio": 1.236
@@ -117,7 +117,7 @@
     {
       "slug": "indonesia-menari-2017",
       "name": "Indonesia Menari 2017",
-      "file": "/img/mitra/indonesia-menari-2017.webp",
+      "file": "/img/mitra/indonesia-menari-2017.webp?v=2",
       "width": 137,
       "height": 148,
       "ratio": 0.926
@@ -125,7 +125,7 @@
     {
       "slug": "ikp-kota-makassar",
       "name": "IKP Kota Makassar",
-      "file": "/img/mitra/ikp-kota-makassar.webp",
+      "file": "/img/mitra/ikp-kota-makassar.webp?v=2",
       "width": 155,
       "height": 148,
       "ratio": 1.047
@@ -133,7 +133,7 @@
     {
       "slug": "renovit",
       "name": "Renovit Multivitamin & Mineral",
-      "file": "/img/mitra/renovit.webp",
+      "file": "/img/mitra/renovit.webp?v=2",
       "width": 146,
       "height": 46,
       "ratio": 3.174
@@ -141,7 +141,7 @@
     {
       "slug": "pgri",
       "name": "PGRI — Persatuan Guru Republik Indonesia",
-      "file": "/img/mitra/pgri.webp",
+      "file": "/img/mitra/pgri.webp?v=2",
       "width": 144,
       "height": 147,
       "ratio": 0.98
@@ -149,7 +149,7 @@
     {
       "slug": "igtki",
       "name": "IGTKI — Ikatan Guru Taman Kanak-Kanak Indonesia",
-      "file": "/img/mitra/igtki.webp",
+      "file": "/img/mitra/igtki.webp?v=2",
       "width": 148,
       "height": 146,
       "ratio": 1.014
@@ -157,7 +157,7 @@
     {
       "slug": "royal-spring",
       "name": "Royal Spring",
-      "file": "/img/mitra/royal-spring.webp",
+      "file": "/img/mitra/royal-spring.webp?v=2",
       "width": 264,
       "height": 146,
       "ratio": 1.808
@@ -165,7 +165,7 @@
     {
       "slug": "royal-sentraland",
       "name": "Royal Sentraland @ BTP",
-      "file": "/img/mitra/royal-sentraland.webp",
+      "file": "/img/mitra/royal-sentraland.webp?v=2",
       "width": 251,
       "height": 131,
       "ratio": 1.916
@@ -173,7 +173,7 @@
     {
       "slug": "sejati",
       "name": "Sejati Instant Noodles",
-      "file": "/img/mitra/sejati.webp",
+      "file": "/img/mitra/sejati.webp?v=2",
       "width": 247,
       "height": 122,
       "ratio": 2.025
@@ -181,7 +181,7 @@
     {
       "slug": "tvs",
       "name": "TVS",
-      "file": "/img/mitra/tvs.webp",
+      "file": "/img/mitra/tvs.webp?v=2",
       "width": 266,
       "height": 53,
       "ratio": 5.019
@@ -189,7 +189,7 @@
     {
       "slug": "floridina",
       "name": "Floridina",
-      "file": "/img/mitra/floridina.webp",
+      "file": "/img/mitra/floridina.webp?v=2",
       "width": 153,
       "height": 148,
       "ratio": 1.034
@@ -197,7 +197,7 @@
     {
       "slug": "alfamart",
       "name": "Alfamart",
-      "file": "/img/mitra/alfamart.webp",
+      "file": "/img/mitra/alfamart.webp?v=2",
       "width": 106,
       "height": 39,
       "ratio": 2.718
@@ -205,7 +205,7 @@
     {
       "slug": "cerebrovit",
       "name": "Cerebrovit X-Cel",
-      "file": "/img/mitra/cerebrovit.webp",
+      "file": "/img/mitra/cerebrovit.webp?v=2",
       "width": 197,
       "height": 148,
       "ratio": 1.331
@@ -213,7 +213,7 @@
     {
       "slug": "dancow",
       "name": "Dancow — Kreasi Anak Indonesia",
-      "file": "/img/mitra/dancow.webp",
+      "file": "/img/mitra/dancow.webp?v=2",
       "width": 270,
       "height": 123,
       "ratio": 2.195
@@ -221,7 +221,7 @@
     {
       "slug": "kalbe",
       "name": "Kalbe",
-      "file": "/img/mitra/kalbe.webp",
+      "file": "/img/mitra/kalbe.webp?v=2",
       "width": 111,
       "height": 54,
       "ratio": 2.056
@@ -229,7 +229,7 @@
     {
       "slug": "chilmil",
       "name": "Morinaga Chil Mil",
-      "file": "/img/mitra/chilmil.webp",
+      "file": "/img/mitra/chilmil.webp?v=2",
       "width": 184,
       "height": 84,
       "ratio": 2.19
@@ -237,7 +237,7 @@
     {
       "slug": "dmi",
       "name": "Dewan Masjid Indonesia",
-      "file": "/img/mitra/dmi.webp",
+      "file": "/img/mitra/dmi.webp?v=2",
       "width": 116,
       "height": 132,
       "ratio": 0.879
@@ -245,7 +245,7 @@
     {
       "slug": "telkomsel",
       "name": "Telkomsel",
-      "file": "/img/mitra/telkomsel.webp",
+      "file": "/img/mitra/telkomsel.webp?v=2",
       "width": 338,
       "height": 107,
       "ratio": 3.159
@@ -253,7 +253,7 @@
     {
       "slug": "gadjahmada",
       "name": "Lembaga Bimbingan Belajar Gadjahmada",
-      "file": "/img/mitra/gadjahmada.webp",
+      "file": "/img/mitra/gadjahmada.webp?v=2",
       "width": 200,
       "height": 200,
       "ratio": 1
