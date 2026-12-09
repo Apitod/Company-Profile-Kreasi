@@ -7,8 +7,10 @@ Baca ini sebelum mengubah apa pun.
 
 ```bash
 npm run assets   # regenerasi public/img/** + src/data/gallery.json dari folder aset
+npm run brand    # regenerasi logo resmi -> public/img/brand/
 npm run logos    # regenerasi public/img/mitra/** + src/data/partners.json (butuh pdfimages)
 npm run og       # regenerasi public/img/og.jpg (1200x630)
+npm run proposal # proposal .docx -> Asset Company Profile/ (uv + python-docx)
 npm run dev      # dev server :4321
 npm run build    # dist/ statis
 ```
@@ -32,7 +34,10 @@ npm run build    # dist/ statis
    Interaksi (nav, filter, lightbox, reveal) ditulis sebagai `<script>` vanilla di komponen.
 8. **Aksesibilitas bukan opsional.** Setiap gambar wajib `alt` deskriptif + `width`/`height`; kontrol
    interaktif wajib nama aksesibel; animasi wajib menghormati `prefers-reduced-motion`.
-9. **Reveal animation bergantung pada kelas `.js`** di `<html>`. Jangan hapus fallback itu — tanpa JS,
+9. **Copy situs harus siap tayang.** Jangan pernah menaruh catatan internal di halaman
+   ("catatan arsip", "logo masih hasil pindai", "dibangun tanpa pelacakan", dsb).
+   Hal seperti itu hanya boleh ada di README/AGENTS, bukan di UI.
+10. **Reveal animation bergantung pada kelas `.js`** di `<html>`. Jangan hapus fallback itu — tanpa JS,
    konten harus tetap terlihat.
 
 ## Struktur
@@ -41,6 +46,7 @@ npm run build    # dist/ statis
 scripts/prepare-assets.mjs  pipeline gambar + manifest galeri
 scripts/prepare-logos.mjs   logo mitra dari PDF -> partners.json
 scripts/make-og.mjs         generator OG image
+scripts/proposal/           generator proposal .docx
 src/data/site.ts            brand, kontak, layanan, proses, FAQ, statistik
 src/data/gallery.json       generate — manifest kategori + foto
 src/components/*.astro      satu komponen per seksi

@@ -1,6 +1,7 @@
-# Kreasi — Company Profile (Landing Page)
+# Kreasi Management — Company Profile (Landing Page)
 
-Situs statis untuk perusahaan manajemen acara **edukasi & permainan**. Satu halaman: hero, layanan, dokumentasi
+Situs statis untuk **Kreasi Management** (*Kreatif & Sinergi*) — perusahaan manajemen acara
+**edukasi & permainan** di Makassar. Kontak: **Dzul** · WhatsApp 0813 2410 6492. Satu halaman: hero, layanan, dokumentasi
 per kategori, cara kerja, tanya jawab, dan CTA WhatsApp.
 
 Dibangun dengan **Astro 5 + Tailwind CSS v4**, tanpa backend dan tanpa analitik pihak ketiga.
@@ -12,8 +13,10 @@ Dibangun dengan **Astro 5 + Tailwind CSS v4**, tanpa backend dan tanpa analitik 
 ```bash
 npm install
 npm run assets   # wajib pertama kali: foto mentah -> WebP responsif + src/data/gallery.json
+npm run brand    # logo resmi -> public/img/brand/ (logo + mark)
 npm run logos    # logo mitra dari LogoMitraKreasiManajemen.pdf (butuh poppler-utils: pdfimages)
 npm run og       # opsional: bikin ulang public/img/og.jpg dari foto terbaru
+npm run proposal # proposal kerja sama (.docx) -> Asset Company Profile/
 npm run dev      # http://localhost:4321
 npm run build    # hasil statis di dist/
 npm run preview
@@ -33,6 +36,7 @@ Asset Company Profile/     # foto mentah per kategori (sumber, tidak dibaca brow
 scripts/prepare-assets.mjs # pipeline gambar + generator manifest
 scripts/prepare-logos.mjs  # logo mitra dari PDF -> public/img/mitra + partners.json
 scripts/make-og.mjs        # generator OG image
+scripts/proposal/          # generator proposal .docx (python-docx via uv)
 src/data/site.ts           # brand, kontak, layanan, cara kerja, FAQ, statistik
 src/data/gallery.json      # HASIL GENERATE - jangan diedit manual
 src/data/partners.json     # HASIL GENERATE - daftar logo mitra
@@ -42,6 +46,7 @@ src/pages/index.astro      # perakitan halaman + JSON-LD + reveal on scroll
 src/styles/global.css      # token desain (@theme) + komponen
 public/img/<slug>/         # HASIL GENERATE - varian WebP 480/960/1600
 public/img/mitra/          # HASIL GENERATE - logo mitra (WebP)
+public/img/brand/          # logo resmi (opsional: logo.svg/png/webp)
 public/favicon.svg
 ```
 
@@ -168,7 +173,20 @@ SSL: `certbot --nginx -d domain-anda.id`.
 
 ---
 
-## 6. Logo mitra
+## 6. Proposal (.docx)
+
+```bash
+npm run proposal
+```
+
+Menghasilkan `Asset Company Profile/Proposal Kreasi Management.docx` dari data situs
+(`gallery.json` untuk tabel rekam jejak, `partners.json` untuk daftar mitra). Butuh `uv`;
+python-docx dipasang otomatis oleh `uv run --with`. Ubah teks/urutan di
+`scripts/proposal/make-proposal.py`.
+
+---
+
+## 7. Logo mitra
 
 Logo diambil dari `Asset Company Profile/LogoMitraKreasiManajemen.pdf` (3 halaman) lewat
 `npm run logos`. Pemetaan `nama file -> slug -> nama mitra` ada di `scripts/prepare-logos.mjs` —
@@ -185,7 +203,7 @@ kalau PDF-nya berubah, urutan objek bisa bergeser, jadi cek hasilnya lagi.
 
 ---
 
-## 7. Kualitas sumber foto (perlu tindakan)
+## 8. Kualitas sumber foto (perlu tindakan)
 
 Sebagian foto asli berasal dari kiriman WhatsApp dan sudah terkompresi:
 
@@ -198,7 +216,7 @@ dibanding kategori lain yang aslinya 1600×1200. Kalau ada file asli dari kamera
 
 ---
 
-## 8. Aksesibilitas & performa
+## 9. Aksesibilitas & performa
 
 - Semua gambar punya `alt` yang menyebut acara + tahun + lokasi.
 - `width`/`height` selalu diisi → tidak ada layout shift.

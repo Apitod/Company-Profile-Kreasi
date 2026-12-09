@@ -1,24 +1,26 @@
 import type { GalleryData } from "./types";
 
 export const brand = {
-  /** Ganti di sini kalau nama resmi perusahaan sudah ditentukan. */
-  name: "Kreasi",
-  legal: "Kreasi Manajemen Acara",
-  tagline: "Manajemen acara edukasi & permainan",
+  name: "Kreasi Management",
+  legal: "Kreasi Management",
+  tagline: "Kreatif & Sinergi",
+  slogan: "Creating Ideas, Building Synergy, Delivering Growth.",
   intro:
-    "Kami merancang dan menjalankan acara untuk anak dan sekolah: karnaval, lomba, jalan sehat, sampai program bermain berbulan-bulan di area mall.",
+    "Kreasi Management merancang dan menjalankan acara untuk anak dan sekolah: karnaval, lomba, jalan sehat, sampai program bermain berbulan-bulan di area mall.",
   city: "Makassar",
   /**
    * Nomor diambil dari nama file aset dokumentasi yang dikirim via WhatsApp.
    * Konfirmasi ke Pak Zul sebelum dipakai untuk kampanye berbayar.
    */
   whatsapp: "6281324106492",
+  /** Nama yang dipakai di tombol & materi kontak. */
+  contactName: "Dzul",
   email: "",
   instagram: "",
 };
 
 export const waMessage =
-  "Halo, saya mau tanya soal penyelenggaraan acara edukasi & permainan.";
+  "Halo Dzul, saya mau tanya soal penyelenggaraan acara edukasi & permainan.";
 
 export const waLink = (message: string = waMessage) =>
   `https://wa.me/${brand.whatsapp}?text=${encodeURIComponent(message)}`;

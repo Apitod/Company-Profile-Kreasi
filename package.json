@@ -9,7 +9,9 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "logos": "node scripts/prepare-logos.mjs"
+    "logos": "node scripts/prepare-logos.mjs",
+    "proposal": "uv run --with python-docx --python 3.13 python scripts/proposal/make-proposal.py",
+    "brand": "node scripts/prepare-brand.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.13",

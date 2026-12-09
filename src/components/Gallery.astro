@@ -8,7 +8,6 @@ export interface Props {
 
 const { gallery } = Astro.props;
 const active = gallery.categories.filter((c) => c.photoCount > 0);
-const pending = gallery.categories.filter((c) => c.photoCount === 0);
 
 const srcset = (sources: { w: number; file: string }[]) =>
   sources.map((x) => `${asset(x.file)} ${x.w}w`).join(", ");
@@ -21,8 +20,8 @@ const metaFor = (c: (typeof active)[number]) =>
   <div class="shell">
     <div class="grid gap-6 md:grid-cols-[1fr_0.85fr] md:items-end" data-reveal>
       <div>
-        <p class="eyebrow">Dokumentasi</p>
-        <h2 class="display-lg mt-4">Arsip acara,<br />dipisah per kategori.</h2>
+        <p class="eyebrow">Galeri</p>
+        <h2 class="display-lg mt-4">Dokumentasi<br />per kategori.</h2>
       </div>
       <p class="lede md:pb-2">
         {gallery.totalPhotos} foto dari {gallery.categoryCount} kategori acara. Pilih satu kategori untuk melihat jenis
@@ -104,15 +103,14 @@ const metaFor = (c: (typeof active)[number]) =>
         }
       </div>
 
-      {
-        pending.length > 0 && (
-          <p class="mt-5 text-[0.85rem] text-ink-soft">
-            <span class="font-bold text-ink">Catatan arsip:</span>{" "}
-            {pending.map((c) => c.title).join(", ")} — file di folder ini masih duplikat dengan acara lain, jadi belum
-            ditampilkan sampai foto aslinya masuk.
-          </p>
-        )
-      }
+      <div class="mt-7 flex justify-center">
+        <button type="button" id="gallery-more" class="btn btn-ghost">
+          Lihat semua foto
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </button>
+      </div>
     </div>
   </div>
 </section>
@@ -160,6 +158,7 @@ const metaFor = (c: (typeof active)[number]) =>
   const titleEl = root?.querySelector<HTMLElement>("[data-info-title]");
   const metaEl = root?.querySelector<HTMLElement>("[data-info-meta]");
   const bodyEl = root?.querySelector<HTMLElement>("[data-info-body]");
+  const moreBtn = document.getElementById("gallery-more") as HTMLButtonElement | null;
 
   const lightbox = document.getElementById("lightbox") as HTMLElement | null;
   const lbImg = document.getElementById("lb-img") as HTMLImageElement | null;
@@ -169,21 +168,42 @@ const metaFor = (c: (typeof active)[number]) =>
   const lbPrev = document.getElementById("lb-prev");
   const lbNext = document.getElementById("lb-next");
 
+  /** Jumlah foto yang tampil pertama kali — sisanya lewat tombol "Lihat semua". */
+  const INITIAL = 12;
+
   let currentFilter = "all";
+  let expanded = false;
   let visible: HTMLButtonElement[] = [];
   let cursor = 0;
   let lastFocused: HTMLElement | null = null;
+
+  const matched = () =>
+    shots.filter((s) => currentFilter === "all" || s.dataset.cat === currentFilter);
 
   const computeVisible = () => {
     visible = shots.filter((s) => !s.hidden);
   };
 
+  const paint = () => {
+    const list = matched();
+    const shown = expanded ? list.length : Math.min(INITIAL, list.length);
+
+    shots.forEach((s) => (s.hidden = true));
+    list.slice(0, shown).forEach((s) => (s.hidden = false));
+
+    if (moreBtn) {
+      const remaining = list.length - shown;
+      moreBtn.hidden = remaining <= 0;
+      moreBtn.innerHTML = `Lihat semua ${list.length} foto
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>`;
+    }
+    computeVisible();
+  };
+
   const applyFilter = (slug: string) => {
     currentFilter = slug;
+    expanded = false;
     buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === slug)));
-    shots.forEach((s) => {
-      s.hidden = slug !== "all" && s.dataset.cat !== slug;
-    });
 
     const btn = buttons.find((b) => b.dataset.filter === slug);
     if (btn) {
@@ -191,10 +211,14 @@ const metaFor = (c: (typeof active)[number]) =>
       if (metaEl) metaEl.textContent = btn.dataset.meta ?? "";
       if (bodyEl) bodyEl.textContent = btn.dataset.body ?? "";
     }
-    computeVisible();
+    paint();
   };
 
   buttons.forEach((b) => b.addEventListener("click", () => applyFilter(b.dataset.filter ?? "all")));
+  moreBtn?.addEventListener("click", () => {
+    expanded = true;
+    paint();
+  });
   applyFilter("all");
 
   const pad = (n: number) => String(n).padStart(2, "0");
@@ -245,7 +269,6 @@ const metaFor = (c: (typeof active)[number]) =>
     if (e.key === "ArrowLeft") show(cursor - 1);
   });
 
-  // swipe di layar sentuh
   let startX = 0;
   lightbox?.addEventListener("touchstart", (e) => (startX = e.touches[0]?.clientX ?? 0), { passive: true });
   lightbox?.addEventListener("touchend", (e) => {
