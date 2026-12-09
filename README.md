@@ -175,8 +175,11 @@ Logo diambil dari `Asset Company Profile/LogoMitraKreasiManajemen.pdf` (3 halama
 kalau PDF-nya berubah, urutan objek bisa bergeser, jadi cek hasilnya lagi.
 
 - 32 logo dipakai, 3 dilewati: `002-019` (My Baby, latar hitam), `002-020` (mask), `002-026` (crop terpotong).
-- Beberapa logo punya cacat dari PDF dan sudah dibersihkan otomatis: checkerboard transparansi (Telkomsel),
-  teks samar (Alfamart), sudut hitam masking (Fruit City), pita abu di tepi (Dinas Pendidikan).
+- **Latar dibuang otomatis** dengan flood-fill dari tepi (bukan hapus semua piksel putih), jadi putih di dalam
+  logo seperti teks putih di kotak hitam tetap utuh. Konten disegel 2px dulu supaya fill tidak bocor lewat celah
+  anti-alias, dan latar berpola (checkerboard dari Word) dinetralkan lebih dulu.
+- Tampil sebagai dua baris marquee berjalan berlawanan arah (`.marquee` di `global.css`), berhenti saat hover,
+  dan jadi daftar statis (bisa di-scroll) kalau `prefers-reduced-motion`.
 - Sisanya masih hasil pindai (~150–300 px). Kalau ada vektor asli, timpa di `public/img/mitra/` dengan nama
   file yang sama — tidak perlu ubah kode.
 

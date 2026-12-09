@@ -23,13 +23,16 @@ npm run build    # dist/ statis
    Folder `mitra/` dan `og.jpg` dibuat script lain; yang dibersihkan hanya subfolder kategori.
 4. **Nama folder aset = kunci.** Kalau ada folder baru, tambahkan entri di `CATEGORIES`
    (`scripts/prepare-assets.mjs`); skrip akan gagal keras kalau pemetaan tidak sinkron. Itu disengaja.
-5. **Jangan pakai `astro:assets`/`sharp` saat runtime halaman.** Pipeline gambar sudah dipisah ke script;
+5. **Jangan blur buffer alpha lewat `sharp(...).raw()`.**
+   Output raw-nya bisa kembali 2 channel, sehingga mask bergeser per baris dan logo jadi bergaris.
+   Kalau perlu alpha halus, pakai `joinChannel` + buffer mentah yang panjangnya `width*height`.
+6. **Jangan pakai `astro:assets`/`sharp` saat runtime halaman.** Pipeline gambar sudah dipisah ke script;
    halaman hanya memakai `<img srcset>` biasa supaya `dist/` bisa di-upload ke hosting apa pun.
-6. **Nol dependency klien.** Tidak ada framework JS, tidak ada analitik, tidak ada font loader JS.
+7. **Nol dependency klien.** Tidak ada framework JS, tidak ada analitik, tidak ada font loader JS.
    Interaksi (nav, filter, lightbox, reveal) ditulis sebagai `<script>` vanilla di komponen.
-7. **Aksesibilitas bukan opsional.** Setiap gambar wajib `alt` deskriptif + `width`/`height`; kontrol
+8. **Aksesibilitas bukan opsional.** Setiap gambar wajib `alt` deskriptif + `width`/`height`; kontrol
    interaktif wajib nama aksesibel; animasi wajib menghormati `prefers-reduced-motion`.
-8. **Reveal animation bergantung pada kelas `.js`** di `<html>`. Jangan hapus fallback itu — tanpa JS,
+9. **Reveal animation bergantung pada kelas `.js`** di `<html>`. Jangan hapus fallback itu — tanpa JS,
    konten harus tetap terlihat.
 
 ## Struktur

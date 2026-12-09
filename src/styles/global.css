@@ -479,7 +479,78 @@
     border-radius: 0.6rem;
   }
 
-  /* reveal on scroll — hanya aktif kalau JS jalan, supaya konten tetap terbaca tanpa JS */
+  /* marquee logo mitra */
+  .marquee {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+  }
+
+  .marquee__track {
+    display: flex;
+    width: max-content;
+    animation: marquee 46s linear infinite;
+    will-change: transform;
+  }
+
+  .marquee--reverse .marquee__track {
+    animation-direction: reverse;
+    animation-duration: 56s;
+  }
+
+  .marquee:hover .marquee__track,
+  .marquee:focus-within .marquee__track {
+    animation-play-state: paused;
+  }
+
+  .marquee__group {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.75rem, 4vw, 3rem);
+    padding-right: clamp(1.75rem, 4vw, 3rem);
+  }
+
+  .marquee__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.5rem;
+    flex: none;
+  }
+
+  .marquee__item img {
+    max-height: 2.5rem;
+    max-width: 6.5rem;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .marquee__group {
+    padding-block: 0.25rem;
+  }
+
+  @keyframes marquee {
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee {
+      overflow-x: auto;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+
+    .marquee__track {
+      animation: none;
+    }
+
+    .marquee__group[aria-hidden="true"] {
+      display: none;
+    }
+  }
   .js [data-reveal] {
     opacity: 0;
     transform: translateY(18px);
