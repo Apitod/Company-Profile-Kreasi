@@ -30,6 +30,18 @@ const QUALITY = 74;
  */
 const CATEGORIES = [
   {
+    slug: "jalan-sehat",
+    folder: "Jalan Sehat",
+    title: "Jalan Sehat",
+    kind: "Jalan sehat",
+    year: null,
+    period: null,
+    place: null,
+    audience: null,
+    blurb:
+      "Registrasi dan titik kumpul peserta jalan sehat: meja pendaftaran, tim lapangan berseragam, dan area parkir yang dipakai sebagai lokasi acara.",
+  },
+  {
     slug: "joy-land-2-2026",
     folder: "Acara Joy Land 2, Tahun 2026 dari bulan april - Juni di TSM Mall",
     title: "Joy Land 2",
@@ -198,7 +210,12 @@ const main = async () => {
     );
   }
 
-  await rm(OUT_IMG_DIR, { recursive: true, force: true });
+  // Hanya folder kategori yang dibersihkan — jangan hapus public/img/mitra
+  // atau public/img/og.jpg yang dibuat oleh script lain.
+  await mkdir(OUT_IMG_DIR, { recursive: true });
+  for (const cat of CATEGORIES) {
+    await rm(path.join(OUT_IMG_DIR, cat.slug), { recursive: true, force: true });
+  }
 
   const seen = new Map(); // hash -> { slug, file }
   const categories = [];

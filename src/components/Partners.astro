@@ -1,0 +1,46 @@
+---
+import { asset } from "../lib/asset";
+import partners from "../data/partners.json";
+---
+
+<section class="section border-t border-line" id="mitra">
+  <div class="shell">
+    <div class="grid gap-6 md:grid-cols-[1fr_0.85fr] md:items-end" data-reveal>
+      <div>
+        <p class="eyebrow">Mitra</p>
+        <h2 class="display-lg mt-4">Pernah jalan<br />bareng mereka.</h2>
+      </div>
+      <p class="lede md:pb-2">
+        {partners.count} brand, instansi, dan komunitas yang logonya ada di arsip kerja sama kami — dari produk
+        anak, perbankan, sampai dinas pendidikan.
+      </p>
+    </div>
+
+    <ul
+      class="mt-10 grid grid-cols-3 gap-2.5 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6"
+      role="list"
+      data-reveal
+    >
+      {
+        partners.partners.map((p) => (
+          <li class="group grid h-20 place-items-center rounded-xl border border-line bg-paper p-3 transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-soft hover:shadow-[0_4px_0_var(--color-blue-soft)] sm:h-24">
+            <img
+              src={asset(p.file)}
+              alt={`Logo ${p.name}`}
+              width={p.width}
+              height={p.height}
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-contain"
+            />
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="mt-6 text-[0.82rem] leading-relaxed text-ink-soft">
+      Sebagian logo masih hasil pindai dari dokumen mitra. Kalau ada file vektor (SVG/AI/PDF) yang lebih rapi,
+      kirim saja — nanti kami ganti satu per satu.
+    </p>
+  </div>
+</section>

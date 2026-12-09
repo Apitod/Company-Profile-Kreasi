@@ -26,6 +26,7 @@ export const waLink = (message: string = waMessage) =>
 export const nav = [
   { href: "#layanan", label: "Layanan" },
   { href: "#dokumentasi", label: "Dokumentasi" },
+  { href: "#mitra", label: "Mitra" },
   { href: "#cara-kerja", label: "Cara kerja" },
   { href: "#tanya", label: "Tanya jawab" },
 ];

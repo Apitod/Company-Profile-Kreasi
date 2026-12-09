@@ -12,11 +12,15 @@ Dibangun dengan **Astro 5 + Tailwind CSS v4**, tanpa backend dan tanpa analitik 
 ```bash
 npm install
 npm run assets   # wajib pertama kali: foto mentah -> WebP responsif + src/data/gallery.json
+npm run logos    # logo mitra dari LogoMitraKreasiManajemen.pdf (butuh poppler-utils: pdfimages)
 npm run og       # opsional: bikin ulang public/img/og.jpg dari foto terbaru
 npm run dev      # http://localhost:4321
 npm run build    # hasil statis di dist/
 npm run preview
 ```
+
+Hasil `assets` / `logos` / `og` ikut di-commit, jadi build produksi (Vercel) tidak butuh sharp,
+poppler, maupun akses ke folder `Asset Company Profile/`.
 
 Node yang dipakai saat dibangun: v26 (v20+ aman).
 
@@ -27,13 +31,17 @@ Node yang dipakai saat dibangun: v26 (v20+ aman).
 ```
 Asset Company Profile/     # foto mentah per kategori (sumber, tidak dibaca browser)
 scripts/prepare-assets.mjs # pipeline gambar + generator manifest
+scripts/prepare-logos.mjs  # logo mitra dari PDF -> public/img/mitra + partners.json
+scripts/make-og.mjs        # generator OG image
 src/data/site.ts           # brand, kontak, layanan, cara kerja, FAQ, statistik
 src/data/gallery.json      # HASIL GENERATE - jangan diedit manual
+src/data/partners.json     # HASIL GENERATE - daftar logo mitra
 src/data/types.ts          # tipe manifest galeri
 src/components/            # Header, Hero, Services, Gallery, Approach, Faq, Footer
 src/pages/index.astro      # perakitan halaman + JSON-LD + reveal on scroll
 src/styles/global.css      # token desain (@theme) + komponen
 public/img/<slug>/         # HASIL GENERATE - varian WebP 480/960/1600
+public/img/mitra/          # HASIL GENERATE - logo mitra (WebP)
 public/favicon.svg
 ```
 
@@ -84,7 +92,7 @@ Semua angka dan klaim diambil dari **nama folder aset**, bukan karangan:
 | --- | --- |
 | 22.000+ peserta karnaval 2016–2018 | 10.000 (Ramadhan 2016) + 5.000 (Merdeka 2017) + 7.000 (Muharram 2018) |
 | 2013–2026 | Try Out 2013 s.d. Joy Land 2 & Fruit City 2026 |
-| 12 kategori / 69 foto | dihitung dari manifest |
+| 12 kategori / 72 foto | dihitung dari manifest (13 folder, 1 menunggu foto asli) |
 | 10.000 siswa Karnaval Ramadhan | nama folder `karnaval ramadhan tahun2016 jumlah siswa 10 ribu` |
 
 **Belum dikonfirmasi (ganti sebelum publikasi):**
@@ -160,7 +168,21 @@ SSL: `certbot --nginx -d domain-anda.id`.
 
 ---
 
-## 6. Kualitas sumber foto (perlu tindakan)
+## 6. Logo mitra
+
+Logo diambil dari `Asset Company Profile/LogoMitraKreasiManajemen.pdf` (3 halaman) lewat
+`npm run logos`. Pemetaan `nama file -> slug -> nama mitra` ada di `scripts/prepare-logos.mjs` —
+kalau PDF-nya berubah, urutan objek bisa bergeser, jadi cek hasilnya lagi.
+
+- 32 logo dipakai, 3 dilewati: `002-019` (My Baby, latar hitam), `002-020` (mask), `002-026` (crop terpotong).
+- Beberapa logo punya cacat dari PDF dan sudah dibersihkan otomatis: checkerboard transparansi (Telkomsel),
+  teks samar (Alfamart), sudut hitam masking (Fruit City), pita abu di tepi (Dinas Pendidikan).
+- Sisanya masih hasil pindai (~150–300 px). Kalau ada vektor asli, timpa di `public/img/mitra/` dengan nama
+  file yang sama — tidak perlu ubah kode.
+
+---
+
+## 7. Kualitas sumber foto (perlu tindakan)
 
 Sebagian foto asli berasal dari kiriman WhatsApp dan sudah terkompresi:
 
@@ -173,7 +195,7 @@ dibanding kategori lain yang aslinya 1600×1200. Kalau ada file asli dari kamera
 
 ---
 
-## 7. Aksesibilitas & performa
+## 8. Aksesibilitas & performa
 
 - Semua gambar punya `alt` yang menyebut acara + tahun + lokasi.
 - `width`/`height` selalu diisi → tidak ada layout shift.

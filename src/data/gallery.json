@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-01T14:13:59.357Z",
-  "categoryCount": 11,
-  "totalPhotos": 69,
+  "generatedAt": "2026-12-09T02:00:16.074Z",
+  "categoryCount": 12,
+  "totalPhotos": 72,
   "categories": [
     {
       "slug": "joy-land-2-2026",
@@ -1213,6 +1213,82 @@
           "width": 1600,
           "height": 1200,
           "alt": "Jalan Sehat Bersama Artis — dokumentasi 6"
+        }
+      ],
+      "duplicateOf": null,
+      "needsRealPhotos": false
+    },
+    {
+      "slug": "jalan-sehat",
+      "folder": "Jalan Sehat",
+      "title": "Jalan Sehat",
+      "kind": "Jalan sehat",
+      "year": null,
+      "period": null,
+      "place": null,
+      "audience": null,
+      "blurb": "Registrasi dan titik kumpul peserta jalan sehat: meja pendaftaran, tim lapangan berseragam, dan area parkir yang dipakai sebagai lokasi acara.",
+      "photoCount": 3,
+      "photos": [
+        {
+          "src": "/img/jalan-sehat/01-1600.webp",
+          "sources": [
+            {
+              "w": 480,
+              "file": "/img/jalan-sehat/01-480.webp"
+            },
+            {
+              "w": 960,
+              "file": "/img/jalan-sehat/01-960.webp"
+            },
+            {
+              "w": 1600,
+              "file": "/img/jalan-sehat/01-1600.webp"
+            }
+          ],
+          "width": 1600,
+          "height": 1200,
+          "alt": "Jalan Sehat — dokumentasi 1"
+        },
+        {
+          "src": "/img/jalan-sehat/02-1600.webp",
+          "sources": [
+            {
+              "w": 480,
+              "file": "/img/jalan-sehat/02-480.webp"
+            },
+            {
+              "w": 960,
+              "file": "/img/jalan-sehat/02-960.webp"
+            },
+            {
+              "w": 1600,
+              "file": "/img/jalan-sehat/02-1600.webp"
+            }
+          ],
+          "width": 1600,
+          "height": 1200,
+          "alt": "Jalan Sehat — dokumentasi 2"
+        },
+        {
+          "src": "/img/jalan-sehat/03-1600.webp",
+          "sources": [
+            {
+              "w": 480,
+              "file": "/img/jalan-sehat/03-480.webp"
+            },
+            {
+              "w": 960,
+              "file": "/img/jalan-sehat/03-960.webp"
+            },
+            {
+              "w": 1600,
+              "file": "/img/jalan-sehat/03-1600.webp"
+            }
+          ],
+          "width": 1600,
+          "height": 1200,
+          "alt": "Jalan Sehat — dokumentasi 3"
         }
       ],
       "duplicateOf": null,

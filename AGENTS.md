@@ -7,6 +7,7 @@ Baca ini sebelum mengubah apa pun.
 
 ```bash
 npm run assets   # regenerasi public/img/** + src/data/gallery.json dari folder aset
+npm run logos    # regenerasi public/img/mitra/** + src/data/partners.json (butuh pdfimages)
 npm run og       # regenerasi public/img/og.jpg (1200x630)
 npm run dev      # dev server :4321
 npm run build    # dist/ statis
@@ -18,21 +19,24 @@ npm run build    # dist/ statis
    `scripts/prepare-assets.mjs` lalu jalankan `npm run assets`.
 2. **Copy tidak boleh dikarang.** Semua angka/klaim harus bisa dilacak ke nama folder di
    `Asset Company Profile/` atau dikonfirmasi pemilik. Lihat tabel sumber di `README.md`.
-3. **Nama folder aset = kunci.** Kalau ada folder baru, tambahkan entri di `CATEGORIES`
+3. **`prepare-assets.mjs` tidak boleh menghapus seluruh `public/img/`.**
+   Folder `mitra/` dan `og.jpg` dibuat script lain; yang dibersihkan hanya subfolder kategori.
+4. **Nama folder aset = kunci.** Kalau ada folder baru, tambahkan entri di `CATEGORIES`
    (`scripts/prepare-assets.mjs`); skrip akan gagal keras kalau pemetaan tidak sinkron. Itu disengaja.
-4. **Jangan pakai `astro:assets`/`sharp` saat runtime halaman.** Pipeline gambar sudah dipisah ke script;
+5. **Jangan pakai `astro:assets`/`sharp` saat runtime halaman.** Pipeline gambar sudah dipisah ke script;
    halaman hanya memakai `<img srcset>` biasa supaya `dist/` bisa di-upload ke hosting apa pun.
-5. **Nol dependency klien.** Tidak ada framework JS, tidak ada analitik, tidak ada font loader JS.
+6. **Nol dependency klien.** Tidak ada framework JS, tidak ada analitik, tidak ada font loader JS.
    Interaksi (nav, filter, lightbox, reveal) ditulis sebagai `<script>` vanilla di komponen.
-6. **Aksesibilitas bukan opsional.** Setiap gambar wajib `alt` deskriptif + `width`/`height`; kontrol
+7. **Aksesibilitas bukan opsional.** Setiap gambar wajib `alt` deskriptif + `width`/`height`; kontrol
    interaktif wajib nama aksesibel; animasi wajib menghormati `prefers-reduced-motion`.
-7. **Reveal animation bergantung pada kelas `.js`** di `<html>`. Jangan hapus fallback itu — tanpa JS,
+8. **Reveal animation bergantung pada kelas `.js`** di `<html>`. Jangan hapus fallback itu — tanpa JS,
    konten harus tetap terlihat.
 
 ## Struktur
 
 ```
 scripts/prepare-assets.mjs  pipeline gambar + manifest galeri
+scripts/prepare-logos.mjs   logo mitra dari PDF -> partners.json
 scripts/make-og.mjs         generator OG image
 src/data/site.ts            brand, kontak, layanan, proses, FAQ, statistik
 src/data/gallery.json       generate — manifest kategori + foto

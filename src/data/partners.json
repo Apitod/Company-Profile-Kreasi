@@ -1,0 +1,230 @@
+{
+  "generatedAt": "2026-12-09T02:00:20.808Z",
+  "count": 32,
+  "partners": [
+    {
+      "slug": "pasar-segar-makassar",
+      "name": "Pasar Segar Makassar",
+      "file": "/img/mitra/pasar-segar-makassar.webp",
+      "width": 123,
+      "height": 58
+    },
+    {
+      "slug": "unilever",
+      "name": "Unilever",
+      "file": "/img/mitra/unilever.webp",
+      "width": 126,
+      "height": 144
+    },
+    {
+      "slug": "konicare",
+      "name": "Konicare",
+      "file": "/img/mitra/konicare.webp",
+      "width": 151,
+      "height": 55
+    },
+    {
+      "slug": "yatim-mandiri",
+      "name": "Yayasan Yatim Mandiri",
+      "file": "/img/mitra/yatim-mandiri.webp",
+      "width": 113,
+      "height": 79
+    },
+    {
+      "slug": "kampung-dongeng-indonesia",
+      "name": "Kampung Dongeng Indonesia",
+      "file": "/img/mitra/kampung-dongeng-indonesia.webp",
+      "width": 188,
+      "height": 87
+    },
+    {
+      "slug": "mitra-universitas",
+      "name": "Mitra perguruan tinggi",
+      "file": "/img/mitra/mitra-universitas.webp",
+      "width": 190,
+      "height": 176
+    },
+    {
+      "slug": "joyland",
+      "name": "Joyland Wahana Keluarga",
+      "file": "/img/mitra/joyland.webp",
+      "width": 139,
+      "height": 80
+    },
+    {
+      "slug": "fruit-city",
+      "name": "Fruit City — Creativity for Fun",
+      "file": "/img/mitra/fruit-city.webp",
+      "width": 202,
+      "height": 148
+    },
+    {
+      "slug": "mitra-produk-segar",
+      "name": "Mitra produk segar",
+      "file": "/img/mitra/mitra-produk-segar.webp",
+      "width": 177,
+      "height": 147
+    },
+    {
+      "slug": "living-plaza",
+      "name": "Living Plaza",
+      "file": "/img/mitra/living-plaza.webp",
+      "width": 114,
+      "height": 34
+    },
+    {
+      "slug": "berita-kota-makassar",
+      "name": "Berita Kota Makassar",
+      "file": "/img/mitra/berita-kota-makassar.webp",
+      "width": 224,
+      "height": 134
+    },
+    {
+      "slug": "anggar-sonya",
+      "name": "Anggar Sonya",
+      "file": "/img/mitra/anggar-sonya.webp",
+      "width": 320,
+      "height": 319
+    },
+    {
+      "slug": "pemerintah-kota-makassar",
+      "name": "Pemerintah Kota Makassar",
+      "file": "/img/mitra/pemerintah-kota-makassar.webp",
+      "width": 182,
+      "height": 148
+    },
+    {
+      "slug": "dinas-pendidikan-kota-makassar",
+      "name": "Dinas Pendidikan Kota Makassar",
+      "file": "/img/mitra/dinas-pendidikan-kota-makassar.webp",
+      "width": 183,
+      "height": 148
+    },
+    {
+      "slug": "indonesia-menari-2017",
+      "name": "Indonesia Menari 2017",
+      "file": "/img/mitra/indonesia-menari-2017.webp",
+      "width": 135,
+      "height": 148
+    },
+    {
+      "slug": "ikp-kota-makassar",
+      "name": "IKP Kota Makassar",
+      "file": "/img/mitra/ikp-kota-makassar.webp",
+      "width": 152,
+      "height": 147
+    },
+    {
+      "slug": "renovit",
+      "name": "Renovit Multivitamin & Mineral",
+      "file": "/img/mitra/renovit.webp",
+      "width": 142,
+      "height": 42
+    },
+    {
+      "slug": "pgri",
+      "name": "PGRI — Persatuan Guru Republik Indonesia",
+      "file": "/img/mitra/pgri.webp",
+      "width": 140,
+      "height": 143
+    },
+    {
+      "slug": "igtki",
+      "name": "IGTKI — Ikatan Guru Taman Kanak-Kanak Indonesia",
+      "file": "/img/mitra/igtki.webp",
+      "width": 147,
+      "height": 143
+    },
+    {
+      "slug": "royal-spring",
+      "name": "Royal Spring",
+      "file": "/img/mitra/royal-spring.webp",
+      "width": 261,
+      "height": 144
+    },
+    {
+      "slug": "royal-sentraland",
+      "name": "Royal Sentraland @ BTP",
+      "file": "/img/mitra/royal-sentraland.webp",
+      "width": 248,
+      "height": 129
+    },
+    {
+      "slug": "sejati",
+      "name": "Sejati Instant Noodles",
+      "file": "/img/mitra/sejati.webp",
+      "width": 256,
+      "height": 133
+    },
+    {
+      "slug": "tvs",
+      "name": "TVS",
+      "file": "/img/mitra/tvs.webp",
+      "width": 262,
+      "height": 50
+    },
+    {
+      "slug": "floridina",
+      "name": "Floridina",
+      "file": "/img/mitra/floridina.webp",
+      "width": 153,
+      "height": 148
+    },
+    {
+      "slug": "alfamart",
+      "name": "Alfamart",
+      "file": "/img/mitra/alfamart.webp",
+      "width": 101,
+      "height": 34
+    },
+    {
+      "slug": "cerebrovit",
+      "name": "Cerebrovit X-Cel",
+      "file": "/img/mitra/cerebrovit.webp",
+      "width": 197,
+      "height": 148
+    },
+    {
+      "slug": "dancow",
+      "name": "Dancow — Kreasi Anak Indonesia",
+      "file": "/img/mitra/dancow.webp",
+      "width": 270,
+      "height": 119
+    },
+    {
+      "slug": "kalbe",
+      "name": "Kalbe",
+      "file": "/img/mitra/kalbe.webp",
+      "width": 147,
+      "height": 147
+    },
+    {
+      "slug": "chilmil",
+      "name": "Morinaga Chil Mil",
+      "file": "/img/mitra/chilmil.webp",
+      "width": 181,
+      "height": 81
+    },
+    {
+      "slug": "dmi",
+      "name": "Dewan Masjid Indonesia",
+      "file": "/img/mitra/dmi.webp",
+      "width": 113,
+      "height": 129
+    },
+    {
+      "slug": "telkomsel",
+      "name": "Telkomsel",
+      "file": "/img/mitra/telkomsel.webp",
+      "width": 320,
+      "height": 100
+    },
+    {
+      "slug": "gadjahmada",
+      "name": "Lembaga Bimbingan Belajar Gadjahmada",
+      "file": "/img/mitra/gadjahmada.webp",
+      "width": 206,
+      "height": 206
+    }
+  ]
+}
